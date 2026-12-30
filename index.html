@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#06060c" />
+  <title>Happy New Year 2027, Anjali ✨</title>
+  <meta name="description" content="A private New Year 2027 surprise made with love by Vijay." />
+  <meta property="og:title" content="For Anjali · Happy New Year 2027 ✨" />
+  <meta property="og:description" content="A little corner of the internet made just for you — enter our secret word to unlock." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9D%A4%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+
+  <!-- Modern Editorial & Romantic Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="entry-locked">
+  <!-- ================= ROMANTIC ENTRY LOCK SCREEN ================= -->
+  <div id="entry-lock" class="entry-lock" role="dialog" aria-modal="true" aria-labelledby="entry-title">
+    <div id="hearts-layer" class="hearts-layer" aria-hidden="true"></div>
+    <div class="entry-glow entry-glow-1" aria-hidden="true"></div>
+    <div class="entry-glow entry-glow-2" aria-hidden="true"></div>
+
+    <div id="entry-card" class="entry-card">
+      <div class="entry-heart-wrap" aria-hidden="true">
+        <span class="entry-heart-halo"></span>
+        <span class="entry-heart">❤</span>
+      </div>
+
+      <p class="entry-eyebrow">A Private Surprise</p>
+      <h2 id="entry-title" class="entry-title">For <em id="entry-her-name">Anjali</em></h2>
+      <p class="entry-subtitle">Enter our secret word — this little world unlocks when 2027 begins.</p>
+
+      <!-- Live Countdown right on the Login Lock Screen -->
+      <div id="entry-countdown" class="entry-countdown" aria-live="polite">
+        <div class="ec-box">
+          <span id="ec-days" class="ec-num">00</span>
+          <span class="ec-lbl">Days</span>
+        </div>
+        <span class="ec-sep">:</span>
+        <div class="ec-box">
+          <span id="ec-hours" class="ec-num">00</span>
+          <span class="ec-lbl">Hrs</span>
+        </div>
+        <span class="ec-sep">:</span>
+        <div class="ec-box">
+          <span id="ec-minutes" class="ec-num">00</span>
+          <span class="ec-lbl">Min</span>
+        </div>
+        <span class="ec-sep">:</span>
+        <div class="ec-box">
+          <span id="ec-seconds" class="ec-num">00</span>
+          <span class="ec-lbl">Sec</span>
+        </div>
+      </div>
+
+      <form id="entry-form" class="entry-form" autocomplete="off">
+        <div class="entry-input-wrap">
+          <input
+            id="entry-password"
+            class="entry-input"
+            type="password"
+            placeholder="Enter password..."
+            aria-label="Enter secret password"
+            autocapitalize="none"
+            autocorrect="off"
+            spellcheck="false"
+            required
+          />
+          <button id="toggle-pw" class="toggle-pw" type="button" aria-label="Show or hide password">👁</button>
+        </div>
+        <button type="submit" class="btn btn-primary entry-btn">
+          <span>Unlock My Heart</span>
+          <span aria-hidden="true">💕</span>
+        </button>
+      </form>
+
+      <p id="entry-error" class="entry-error" role="alert" aria-live="polite"></p>
+      <p class="entry-hint">From <span id="entry-my-name">Vijay</span>, with all my love ✨</p>
+    </div>
+  </div>
+
+  <!-- Reusable Heart Clip Path (works smoothly in Chrome, Safari & iOS) -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+    <defs>
+      <clipPath id="heart-clip" clipPathUnits="objectBoundingBox">
+        <path d="M0.5,0.92 C0.47,0.89 0.04,0.60 0.04,0.32 C0.04,0.14 0.18,0.04 0.32,0.04 C0.41,0.04 0.47,0.09 0.5,0.16 C0.53,0.09 0.59,0.04 0.68,0.04 C0.82,0.04 0.96,0.14 0.96,0.32 C0.96,0.60 0.53,0.89 0.5,0.92 Z" />
+      </clipPath>
+    </defs>
+  </svg>
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Film Grain Texture Overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Ambient Aurora Mesh Orbs -->
+  <div class="aurora-layer" aria-hidden="true">
+    <div class="aurora orb-1"></div>
+    <div class="aurora orb-2"></div>
+    <div class="aurora orb-3"></div>
+  </div>
+
+  <!-- Ambient Starfield, Floating Hearts & Fireworks -->
+  <div id="ambient-hearts" class="ambient-hearts" aria-hidden="true"></div>
+  <canvas id="stars-canvas" aria-hidden="true"></canvas>
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Dynamic Island Style Navigation -->
+  <header class="top-nav-wrap">
+    <nav class="top-nav-pill" aria-label="Sections">
+      <a href="#hero" class="brand">26<span class="brand-dot">·</span>27</a>
+      <div class="nav-divider" aria-hidden="true"></div>
+      <div class="nav-links">
+        <a href="#solo" data-section="solo">You</a>
+        <a href="#together" data-section="together">Us</a>
+        <a href="#open-when" data-section="open-when">Notes</a>
+        <a href="#letter" data-section="letter">Letter</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Optional Music Floating Button -->
+  <button id="music-toggle" class="music-btn" type="button" aria-label="Toggle music" title="Play / Pause romantic song">
+    <span class="music-eq" aria-hidden="true">
+      <i></i><i></i><i></i>
+    </span>
+    <span id="music-label" class="music-label">Play Song</span>
+  </button>
+  <audio id="bg-audio" loop preload="metadata" playsinline></audio>
+
+  <main>
+    <!-- ================= HERO SECTION ================= -->
+    <section id="hero" class="hero section">
+      <div class="hero-bg-photo" aria-hidden="true">
+        <img src="images/together/3.jpg" alt="" loading="eager" />
+      </div>
+      <div class="hero-content reveal">
+        <h1 class="hero-title">
+          <span class="hero-title-small">Happy New Year,</span>
+          <span id="her-name" class="gradient-text">My Love</span>
+        </h1>
+
+        <p id="hero-subtitle" class="hero-subtitle">
+          Before 2026 ends, I wanted to keep a small corner of the internet just for you — our memories, your smile, and everything I wish for us in 2027.
+        </p>
+
+        <!-- Liquid Glass Countdown -->
+        <div id="countdown" class="countdown" aria-live="polite">
+          <div class="time-box">
+            <span id="days" class="time-num">00</span>
+            <span class="time-label">Days</span>
+          </div>
+          <div class="time-sep">:</div>
+          <div class="time-box">
+            <span id="hours" class="time-num">00</span>
+            <span class="time-label">Hours</span>
+          </div>
+          <div class="time-sep">:</div>
+          <div class="time-box">
+            <span id="minutes" class="time-num">00</span>
+            <span class="time-label">Mins</span>
+          </div>
+          <div class="time-sep">:</div>
+          <div class="time-box">
+            <span id="seconds" class="time-num">00</span>
+            <span class="time-label">Secs</span>
+          </div>
+        </div>
+        <p id="countdown-note" class="countdown-note">Counting down every second to our 2027</p>
+
+        <div class="hero-actions">
+          <a href="#solo" class="btn btn-primary">
+            <span>Enter Our Story</span>
+            <span class="btn-arrow" aria-hidden="true">↓</span>
+          </a>
+          <button id="celebrate-btn" type="button" class="btn btn-glass">
+            <span>Launch Fireworks</span>
+            <span aria-hidden="true">✨</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true">
+        <div class="scroll-mouse">
+          <div class="scroll-wheel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CROSSED EDITORIAL RIBBONS ================= -->
+    <div class="ribbons-section" aria-hidden="true">
+      <div class="ribbon ribbon-back">
+        <div class="ribbon-track track-reverse">
+          <span class="ribbon-outline">Anjali &amp; Vijay</span><i class="ribbon-star">✦</i>
+          <span class="ribbon-outline">2026 → 2027</span><i class="ribbon-star">✦</i>
+          <span class="ribbon-outline">Endless Memories</span><i class="ribbon-star">✦</i>
+          <span class="ribbon-outline">Forever Us</span><i class="ribbon-star">✦</i>
+          <span class="ribbon-outline">Anjali &amp; Vijay</span><i class="ribbon-star">✦</i>
+          <span class="ribbon-outline">2026 → 2027</span><i class="ribbon-star">✦</i>
+          <span class="ribbon-outline">Endless Memories</span><i class="ribbon-star">✦</i>
+          <span class="ribbon-outline">Forever Us</span><i class="ribbon-star">✦</i>
+        </div>
+      </div>
+
+      <div class="ribbon ribbon-front">
+        <div class="ribbon-track">
+          <span class="ribbon-chip"><em>✦</em> More Laughs</span>
+          <span class="ribbon-chip"><em>✦</em> Late Night Talks</span>
+          <span class="ribbon-chip"><em>✦</em> Golden Hour Photos</span>
+          <span class="ribbon-chip"><em>✦</em> Our 2027 Chapter</span>
+          <span class="ribbon-chip"><em>✦</em> Always You</span>
+          <span class="ribbon-chip"><em>✦</em> Forever Memories</span>
+          <span class="ribbon-chip"><em>✦</em> More Laughs</span>
+          <span class="ribbon-chip"><em>✦</em> Late Night Talks</span>
+          <span class="ribbon-chip"><em>✦</em> Golden Hour Photos</span>
+          <span class="ribbon-chip"><em>✦</em> Our 2027 Chapter</span>
+          <span class="ribbon-chip"><em>✦</em> Always You</span>
+          <span class="ribbon-chip"><em>✦</em> Forever Memories</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= HER SOLO MODERN SHOWCASE ================= -->
+    <section id="solo" class="section gallery-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Chapter 01 · Just You</p>
+          <h2 class="section-title">My Favorite <em>View</em></h2>
+          <p class="section-desc">
+            Scroll slowly — every moment appears in a different frame with a little note just for you.
+          </p>
+          <div class="view-switch" role="tablist" aria-label="Solo gallery view">
+            <button id="view-story-btn" class="view-pill active" type="button" role="tab" aria-selected="true">Story Scroll</button>
+            <button id="view-hearts-btn" class="view-pill" type="button" role="tab" aria-selected="false">Heart Reveal</button>
+            <button id="view-deck-btn" class="view-pill" type="button" role="tab" aria-selected="false">3D Deck</button>
+            <button id="view-wall-btn" class="view-pill" type="button" role="tab" aria-selected="false">Masonry</button>
+          </div>
+        </div>
+
+        <!-- Mode A (Default): Alternating Romantic Story Scroll -->
+        <div id="solo-story-wrap" class="story-scroll"></div>
+
+        <!-- Mode B: Super Romantic Drawn-Hearts Hover Reveal -->
+        <div id="solo-hearts-wrap" class="hearts-gallery is-hidden"></div>
+
+        <!-- Mode C: Modern 3D Coverflow / Spotlight Deck -->
+        <div id="solo-deck-wrap" class="solo-deck-wrap is-hidden">
+          <div id="deck-stage" class="deck-stage" aria-live="polite"></div>
+
+          <div class="deck-controls">
+            <button id="deck-prev" class="deck-nav-btn" type="button" aria-label="Previous photo">←</button>
+            <div class="deck-meta">
+              <span id="deck-counter" class="deck-counter">01 / 35</span>
+              <h3 id="deck-title" class="deck-title"></h3>
+              <p id="deck-note" class="deck-note"></p>
+            </div>
+            <button id="deck-next" class="deck-nav-btn" type="button" aria-label="Next photo">→</button>
+          </div>
+
+          <div class="deck-actions">
+            <button id="deck-autoplay" class="btn btn-glass btn-sm" type="button">
+              <span id="autoplay-icon">▶</span>
+              <span id="autoplay-label">Auto Slideshow</span>
+            </button>
+            <button id="deck-expand" class="btn btn-primary btn-sm" type="button">
+              <span>Full View</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+
+          <div id="deck-thumbs" class="deck-thumbs" aria-label="Photo thumbnails"></div>
+        </div>
+
+        <!-- Mode B: Editorial Pinterest Masonry Wall -->
+        <div id="solo-grid" class="masonry-wall is-hidden"></div>
+      </div>
+    </section>
+
+    <!-- ================= US TOGETHER: FAIRY-LIGHT LOVE TIMELINE ================= -->
+    <section id="together" class="section gallery-section alt-bg">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Chapter 02 · You &amp; Me</p>
+          <h2 class="section-title">Our 2026 <em>Moments</em></h2>
+          <p class="section-desc">
+            Five little chapters of us — pinned along a glowing thread of memories, leading straight into our 2027.
+          </p>
+        </div>
+
+        <div id="together-grid" class="love-timeline"></div>
+      </div>
+    </section>
+
+    <!-- ================= OPEN WHEN SPOTLIGHT CARDS ================= -->
+    <section id="open-when" class="section notes-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Chapter 03 · Little Notes</p>
+          <h2 class="section-title">Open <em>When…</em></h2>
+          <p class="section-desc">
+            Tap any card whenever you need a small reminder of how much you mean to me.
+          </p>
+        </div>
+
+        <div id="cards-grid" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= INTERACTIVE LOVE LETTER ================= -->
+    <section id="letter" class="section letter-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Chapter 04 · For 2027</p>
+          <h2 class="section-title">A Letter <em>For You</em></h2>
+          <p class="section-desc">Tap the gold-rimmed seal to unfold your New Year note.</p>
+        </div>
+
+        <div class="envelope-stage reveal">
+          <div id="envelope" class="envelope" role="button" tabindex="0" aria-expanded="false" aria-label="Open love letter">
+            <div class="envelope-glow" aria-hidden="true"></div>
+            <div class="envelope-back"></div>
+            <div class="letter-preview">
+              <span>For my favorite person…</span>
+            </div>
+            <div class="envelope-front"></div>
+            <div class="envelope-flap"></div>
+            <div class="wax-seal" aria-hidden="true">❤</div>
+          </div>
+
+          <button id="open-letter-btn" type="button" class="btn btn-primary letter-cta">
+            <span>Unseal Letter</span>
+            <span aria-hidden="true">💌</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="footer-line" aria-hidden="true"></div>
+    <p class="footer-quote">“Here’s to 2027 — more laughs, more photos, and more us.”</p>
+    <p class="footer-sign">Crafted with <span class="footer-heart">❤</span> by <span id="my-name-footer">Me</span></p>
+  </footer>
+
+  <!-- ================= LIGHTBOX MODAL (Photos) ================= -->
+  <div id="photo-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="photo-modal-title">
+    <div class="modal-backdrop" data-close="photo-modal"></div>
+    <div class="modal-dialog photo-dialog">
+      <button class="modal-close" type="button" data-close="photo-modal" aria-label="Close">✕</button>
+      <div id="photo-modal-media" class="modal-media"></div>
+      <div class="modal-caption">
+        <p id="photo-modal-tag" class="modal-tag"></p>
+        <h3 id="photo-modal-title" class="modal-title"></h3>
+        <p id="photo-modal-note" class="modal-note"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= NOTE MODAL (Open When Cards) ================= -->
+  <div id="note-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="note-modal-title">
+    <div class="modal-backdrop" data-close="note-modal"></div>
+    <div class="modal-dialog note-dialog">
+      <button class="modal-close" type="button" data-close="note-modal" aria-label="Close">✕</button>
+      <div id="note-modal-emoji" class="note-emoji">💌</div>
+      <h3 id="note-modal-title" class="note-title"></h3>
+      <p id="note-modal-body" class="note-body"></p>
+      <p class="note-sign">— <span id="my-name-note">Me</span></p>
+    </div>
+  </div>
+
+  <!-- ================= LETTER MODAL ================= -->
+  <div id="letter-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="letter-modal-title">
+    <div class="modal-backdrop" data-close="letter-modal"></div>
+    <div class="modal-dialog letter-dialog">
+      <button class="modal-close" type="button" data-close="letter-modal" aria-label="Close">✕</button>
+      <div class="letter-paper">
+        <div class="letter-header-row">
+          <p class="letter-date">December 31, 2026</p>
+          <span class="letter-ornament" aria-hidden="true">✦</span>
+        </div>
+        <h3 id="letter-modal-title" class="letter-greeting"></h3>
+        <div id="letter-body" class="letter-content"></div>
+        <div class="letter-closing">
+          <p>Always yours,</p>
+          <p id="letter-signature" class="letter-signature"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast message -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
